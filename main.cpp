@@ -1,4 +1,4 @@
-// David Lund, Nicholas Slankard
+// David Lund, Ethan Escalante, Martin Villaseñor
 /*
  * Division of work:
  * Nick wrote the count function for delta, the main function, and
@@ -517,35 +517,22 @@ void inputPrompt(const vector<vector<int>> &delta)
     // TLDR its main but easy to turn off
 
     int inputVal;
-    int stringLen = 5;
     antiOverFlow finalCount;
 
-    string prompt = "type \"1\" for language L, type \"2\" for language L', type \"3\" to exit:";
+    string prompt = "Enter Number Of Columns For Graph (Type -1 To Exit): ";
 
-    while (cout << prompt << endl, cin >> inputVal, inputVal != 3)
+
+    while (cout << prompt << endl, cin >> inputVal, inputVal != -1)
     {
-        if (!(inputVal == 1 || inputVal == 2))
+        if (inputVal < -1)
         {
             cout << "invalid input" << endl;
             continue;
         }
-        cout << "input desired length for count (integer greater than 4): " << endl;
-        cin >> stringLen;
-        if (stringLen < 0)
-        {
-            cout << "invalid string length" << endl;
-            continue;
-        }
-        cout << endl
-             << "language: " << inputVal << " string length: " << stringLen << endl;
-        if (inputVal == 1)
-        {
-            finalCount = count(delta.size(), delta, stringLen);
-        }
-        if (inputVal == 2)
-        {
-            finalCount = countPrimeSplit(delta.size(), delta, stringLen);
-        }
+
+//      finalCount = countGridGraph(delta.size(), inputVal)
+        finalCount = "1212132434324";
+
         cout << "output: " << finalCount.value << endl
              << endl;
     }
